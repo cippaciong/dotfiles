@@ -10,7 +10,9 @@ set $up k
 set $right l
 
 # Terminal and launcher.
-set $term kitty
+# GTK_IM_MODULE is a workaround for the GTK 4.20 Compose key regression in Ghostty.
+# https://github.com/ghostty-org/ghostty/discussions/8899
+set $term env GTK_IM_MODULE=simple ghostty
 set $menu rofi
 
 # Named workspaces migrated from i3.
@@ -176,14 +178,13 @@ bindsym $mod+r mode "resize"
 
 # Commands that work the same under Wayland are retained. X11-only display
 # commands are intentionally left out for now.
-bindsym $mod+Mod1+c exec $term --app-id=config --title=config nvim ~/.config/sway/config
-bindsym $mod+Mod1+u exec $term --app-id=upgrade --title=upgrade --hold yay -Syu
+bindsym $mod+Mod1+c exec $term --class=local.config --title=config -e nvim ~/.config/sway/config
+bindsym $mod+Mod1+u exec $term --class=local.upgrade --title=upgrade --wait-after-command=true -e yay -Syu
 bindsym $mod+Mod1+w exec firefox
 bindsym $mod+Mod1+m exec thunderbird
 bindsym $mod+Mod1+t exec Telegram
 bindsym $mod+Mod1+g exec galculator
 bindsym $mod+Mod1+f exec thunar
-bindsym $mod+Mod1+p exec $term --app-id=music --title=music cmus
 bindsym $mod+Mod1+b exec pkill -SIGUSR1 waybar
 bindsym Control+Mod1+p exec copyq show
 bindsym Control+Mod1+l exec swaylock --daemonize --color 2e3440

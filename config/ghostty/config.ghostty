@@ -1,0 +1,14 @@
+# New windows always start in home.
+working-directory = home
+window-inherit-working-directory = false
+
+# New tabs and splits inherit the current directory.
+tab-inherit-working-directory = true
+split-inherit-working-directory = true
+
+# Font
+font-family = IosevkaTerm Nerd Font Mono
+font-size = 13
+
+# Theme
+theme = dark:Nord,light:Nord Light
