@@ -230,11 +230,12 @@ assign [title="ranger"] → $ws3
 assign [class="Thunar"] → $ws3
 
 assign [class="TelegramDesktop"] → $ws4
-assign [class="Signal"] → $ws4
+assign [class="[s,S]ignal"] → $ws4
 
 assign [class="org.mozilla.Thunderbird"] → $ws5
 
 assign [class="mpv"] → $ws6
+assign [class="obsidian"] → $ws6
 
 assign [title="music"] → $ws7
 assign [class="Spotify"] → $ws7
@@ -243,7 +244,6 @@ assign [class="ssh"] → $ws8
 
 assign [title="upgrade"] → $ws9
 assign [class="Bitwarden"] → $ws9
-assign [class="obsidian"] → $ws9
 
 # Define floating windows
 for_window [title="Avanzamento delle operazione sui file"] floating enable
